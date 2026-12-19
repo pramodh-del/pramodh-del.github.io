@@ -235,7 +235,7 @@ export function Hero() {
           depth={24}
           touchDrag
         >
-          <span className="hand note-text">Promoted to Analyst in under 2 years.</span>
+          <span className="hand note-text">Promoted to Analyst in two years.</span>
         </Sticker>
         <Sticker
           placeClass="float bot-sticker"

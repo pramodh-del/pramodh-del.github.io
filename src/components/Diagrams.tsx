@@ -115,7 +115,7 @@ function Forms() {
 
 function Perf() {
   return (
-    <svg viewBox="0 0 420 300" role="img" aria-label="Response time before 180 seconds, after under 60 seconds">
+    <svg viewBox="0 0 420 300" role="img" aria-label="Response time before 180 seconds, after about 15 seconds">
       <text x="20" y="40" className="svg-t b">RESPONSE TIME (seconds)</text>
       <path d="M92 60v170M178 60v170M264 60v170M350 60v170" stroke="#E3E5EB" strokeWidth={1} />
       <text x="20" y="104" className="svg-t">Before</text>
@@ -139,11 +139,11 @@ function Perf() {
         fill="#6DB33F"
         {...S}
         initial={{ width: 0 }}
-        whileInView={{ width: 86 }}
+        whileInView={{ width: 22 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.5, ease: [0.215, 0.61, 0.355, 1] }}
       />
-      <text x="188" y="180" className="svg-t b">&lt; 60s</text>
+      <text x="124" y="180" className="svg-t b">~15s</text>
       <text x="88" y="252" className="svg-t m">0</text>
       <text x="168" y="252" className="svg-t m">60</text>
       <text x="252" y="252" className="svg-t m">120</text>

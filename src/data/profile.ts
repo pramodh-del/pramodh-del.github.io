@@ -32,7 +32,7 @@ export const profile = {
   availability: 'Open to backend roles',
   tagline: ['I build backend systems', 'that stay up at 2 AM.'],
   about:
-    '2 years 4 months at Accenture on a Fortune 500 insurance platform. I design the API, tune the SQL, provision the infrastructure and pick up the production defect when it breaks.',
+    '2 years 7 months at Accenture on a Fortune 500 insurance platform serving 275,000 API requests a day. I design the API, tune the SQL, provision the infrastructure and pick up the production defect when it breaks.',
   lookingFor: 'Open to backend engineering roles at product companies and GCCs. Hyderabad, or remote.',
 }
 
@@ -44,10 +44,10 @@ export const chips: { label: string; icon: IconName; bg: string; fg: string }[] 
 ]
 
 export const facts = [
-  { value: '14', label: 'Services moved off a legacy platform' },
-  { value: '26', label: 'SOAP operations migrated, zero contract changes' },
-  { value: '3m→<60s', label: 'Production timeout fixed' },
-  { value: '80%+', label: 'Unit test coverage, JUnit 5 + Mockito' },
+  { value: '275K', label: 'API requests a day on the platform' },
+  { value: '67%', label: 'Faster startup after Java 8 → 21 migration' },
+  { value: '3m→15s', label: 'Production timeout fixed' },
+  { value: '99%', label: 'Less log noise, 25.4M → 8,230 lines a day' },
 ]
 
 export const tickets = [
@@ -65,8 +65,8 @@ export const cases: CaseStudy[] = [
     when: '2026 · Analyst',
     title: 'Moving a 26-operation SOAP platform to Spring Boot without breaking a single client',
     summary:
-      'A legacy Group Benefits SOAP service built with WebLogic Ant tooling, moved onto an embedded Spring Boot 4 and Apache CXF JAR on Java 21.',
-    metric: { value: '0', label: 'contract changes for existing clients' },
+      'A legacy Group Benefits SOAP service built with WebLogic Ant tooling on Java 8, moved onto an embedded Spring Boot 4 and Apache CXF JAR on Java 21. Startup went from 15 s to under 5 s.',
+    metric: { value: '0', label: 'contract changes for 3 existing clients' },
     details: [
       {
         term: 'Problem',
@@ -89,7 +89,7 @@ export const cases: CaseStudy[] = [
     color: 'var(--aws)',
     tabText: 'var(--ink)',
     when: '2026 · Analyst',
-    title: 'Retiring IBM MQ for an event-driven publishing service on AWS',
+    title: 'Moving an event publishing service off IBM MQ onto AWS',
     summary:
       'Rebuilt a Group Benefits event and acknowledgement API on Spring Boot and Java 21, and provisioned its runtime in Terraform.',
     metric: { value: '25 min', label: 'retry window before a message reaches the DLQ' },
@@ -100,7 +100,7 @@ export const cases: CaseStudy[] = [
       },
       {
         term: 'What I did',
-        desc: 'Provisioned API Gateway, VPC Link, an internal ALB and ECS Fargate in Terraform, with SQS FIFO queues and a 5-attempt redrive to a 14-day dead letter queue. Large payloads go to S3 using the claim-check pattern.',
+        desc: 'Owned the publisher stack in Terraform: an EventBridge schedule, Lambda, SQS FIFO queues with per-entity ordering, and a 5-attempt redrive to a 14-day dead letter queue. Large payloads go to S3 using the claim-check pattern. A switchable IBM MQ fallback kept existing consumers working during the cutover.',
       },
       {
         term: 'Design choice',
@@ -108,7 +108,7 @@ export const cases: CaseStudy[] = [
       },
     ],
     tags: ['SQS FIFO', 'ECS Fargate', 'Terraform'],
-    badge: 'IBM MQ retired',
+    badge: 'MQ → SQS FIFO',
     diagram: 'aws',
   },
   {
@@ -147,7 +147,7 @@ export const cases: CaseStudy[] = [
     title: 'A business-critical flow timing out after 3 minutes',
     summary:
       'A slow endpoint was tripping production gateway timeouts. I traced it through the UI, experience and domain layers down to the query.',
-    metric: { value: '70%', label: 'faster, from 3+ minutes to under 60 seconds' },
+    metric: { value: '92%', label: 'faster, from 3 minutes to about 15 seconds' },
     details: [
       {
         term: 'Symptom',
@@ -163,7 +163,7 @@ export const cases: CaseStudy[] = [
       },
     ],
     tags: ['SQL', 'Oracle', 'Pagination'],
-    badge: '70% faster',
+    badge: '92% faster',
     diagram: 'perf',
   },
 ]
@@ -178,6 +178,17 @@ export const sideBuilds = [
       [{ t: 'reading UI, API and PL/SQL paths…' }],
       [{ t: 'match', k: 'ok' }, { t: ' 3 similar past defects' }],
       [{ t: 'draft RCA ready', k: 'hl' }, { t: ' → ' }, { t: 'awaiting human review', k: 'warn' }],
+    ],
+  },
+  {
+    tab: 'MCP · shipped',
+    title: 'Nexus IQ vulnerability agent',
+    body: 'An autonomous agent that reads Nexus IQ scan results over MCP with least-privilege access, applies the recommended fix versions on its own, and stops to ask a human before touching a critical upgrade.',
+    log: [
+      [{ t: '> scan policy-admin' }],
+      [{ t: '4 vulnerable components found' }],
+      [{ t: 'applied', k: 'ok' }, { t: ' 3 recommended versions' }],
+      [{ t: '1 critical', k: 'hl' }, { t: ' → ' }, { t: 'waiting for human approval', k: 'warn' }],
     ],
   },
   {
@@ -212,7 +223,7 @@ export const stack = [
   {
     group: 'Delivery',
     color: 'var(--blue)',
-    items: [['JUnit 5 · Mockito'], ['Maven'], ['Jenkins · CI/CD'], ['Git'], ['SAFe Agile'], ['Multithreading']],
+    items: [['JUnit 5 · Mockito'], ['Maven'], ['Jenkins · CI/CD'], ['Git'], ['SAFe Agile'], ['Multithreading'], ['Claude · MCP agents', 'certified'], ['Angular', 'basics']],
   },
 ] as const
 
@@ -226,8 +237,8 @@ export const resume = {
   pdf: 'resume/Kadam_Pramodh_Resume.pdf',
   image: (w: 1100 | 2200) => `resume/resume-p1-${w}.webp`,
   width: 2200,
-  height: 2847,
-  updated: 'September 2026',
+  height: 3112,
+  updated: 'December 2026',
 }
 
 // Messages from the contact form are forwarded to the inbox by FormSubmit (formsubmit.co).
@@ -235,7 +246,7 @@ export const contactEndpoint = `https://formsubmit.co/ajax/${profile.email}`
 
 export const now = [
   { label: 'Currently building', value: 'An HTTP server from raw sockets in Java 21', icon: 'braces' as const },
-  { label: 'Currently learning', value: 'Kafka, and what Spring Cloud does under the hood', icon: 'bolt' as const },
+  { label: 'Currently learning', value: 'Java concurrency in depth, and Angular for full stack', icon: 'bolt' as const },
   { label: 'Inbox', value: 'Open to backend roles · replies within a day', icon: 'arrow' as const },
 ]
 
@@ -245,5 +256,6 @@ export const journey = [
   { when: 'May 2024', title: 'Joined Accenture', detail: 'Associate Software Engineer, backend Java' },
   { when: '2026', title: 'AWS Certified Cloud Practitioner', detail: 'Amazon Web Services' },
   { when: 'Jun 2026', title: 'Promoted to Analyst', detail: 'Packaged App Development Analyst' },
+  { when: 'Dec 2026', title: 'Claude Certified Architect – Foundations', detail: 'Anthropic' },
   { when: 'Now', title: 'Open to backend roles', detail: 'Hyderabad, or remote' },
 ]

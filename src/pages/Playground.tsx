@@ -57,7 +57,7 @@ const ITEMS: Item[] = [
   {
     size: 200,
     bg: 'var(--note)',
-    body: <p className="pg-hand">Learning next: Kafka, and what Spring Cloud does under the hood.</p>,
+    body: <p className="pg-hand">Learning now: Java concurrency in depth, and Angular for full stack.</p>,
   },
   {
     size: 220,
