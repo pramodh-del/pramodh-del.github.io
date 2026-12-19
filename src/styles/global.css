@@ -1818,6 +1818,10 @@ footer {
 .sticker.tone-aws {
   background: var(--aws);
 }
+.sticker.tone-ai {
+  background: #d97757;
+  color: #fff;
+}
 /* ---------- Terminal typing ---------- */
 .term .ghost {
   visibility: hidden;

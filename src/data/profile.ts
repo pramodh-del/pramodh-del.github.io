@@ -29,6 +29,7 @@ export const profile = {
   email: 'pramodhkadam222@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kadam-pramodh-88975432a',
   github: 'https://github.com/pramodh-del',
+  credly: 'https://www.credly.com/badges/94e19993-715b-43a9-8365-962c75146179',
   availability: 'Open to backend roles',
   tagline: ['I build backend systems', 'that stay up at 2 AM.'],
   about:

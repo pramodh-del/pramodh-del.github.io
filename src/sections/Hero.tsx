@@ -227,6 +227,20 @@ export function Hero() {
           <Icon name="cloud" size={15} /> AWS Certified Cloud Practitioner
         </Sticker>
         <Sticker
+          className="sticker tone-ai"
+          placeClass="float"
+          place={{ right: '10%', top: 730 }}
+          rotate={-5}
+          bounds={heroRef}
+          depth={32}
+          touchDrag
+          label="Claude Certified Architect. Opens the Credly badge."
+          onActivate={() => window.open(profile.credly, '_blank', 'noopener,noreferrer')}
+          cursor="see"
+        >
+          <span aria-hidden="true">✦</span> Claude Certified Architect
+        </Sticker>
+        <Sticker
           className="note"
           placeClass="float"
           place={{ right: 12, top: 410 }}
