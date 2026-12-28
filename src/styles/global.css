@@ -3081,3 +3081,50 @@ kbd {
     width: 40px;
   }
 }
+
+/* ---------- What I can fix for you ---------- */
+.benefits {
+  padding-bottom: 72px;
+}
+.benefit-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1060px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+.benefit-list li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 28px;
+  align-items: center;
+  padding: 20px 22px;
+  border-left: 10px solid var(--c);
+}
+.benefit-list li + li {
+  border-top: 1.5px solid var(--ink);
+}
+.benefit-list p {
+  margin: 0;
+}
+.b-problem {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.b-fix {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.b-proof {
+  font: 500 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .benefit-list li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px;
+  }
+}

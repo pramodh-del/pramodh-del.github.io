@@ -260,3 +260,37 @@ export const journey = [
   { when: 'Dec 2026', title: 'Claude Certified Architect – Foundations', detail: 'Anthropic' },
   { when: 'Now', title: 'Open to backend roles', detail: 'Hyderabad, or remote' },
 ]
+
+// What a team gets, said from their side: their problem, what I do about it, and the proof.
+export const benefits = [
+  {
+    problem: 'Our old Java service is slow and nobody wants to touch it.',
+    fix: 'I modernise it without breaking your clients.',
+    proof: 'Java 8 to 21, startup 67% faster, 3 SOAP consumers with nothing to change',
+    color: 'var(--spring)',
+  },
+  {
+    problem: 'Our pages time out and users complain.',
+    fix: 'I find why it is slow, and fix that.',
+    proof: 'A 3-minute search cut to about 15 seconds',
+    color: 'var(--oracle)',
+  },
+  {
+    problem: 'Production broke and nobody knows why.',
+    fix: 'I trace it to the real cause and prove it.',
+    proof: 'ORA-17273 commit failures traced to the connection pool in 1 day',
+    color: 'var(--blue)',
+  },
+  {
+    problem: 'Our logs are so noisy we miss real errors.',
+    fix: 'I cut the noise so problems stand out.',
+    proof: '25.4 million log lines a day down to 8,230',
+    color: 'var(--note)',
+  },
+  {
+    problem: 'Security fixes keep piling up.',
+    fix: 'I automate the routine ones and keep a human on the critical ones.',
+    proof: 'A Nexus IQ vulnerability agent built over MCP',
+    color: 'var(--aws)',
+  },
+] as const

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { scrollToId, useLenis } from '../lib/lenis'
 import { TickerBand } from '../components/TickerBand'
 import { About } from '../sections/About'
+import { Benefits } from '../sections/Benefits'
 import { Hero } from '../sections/Hero'
 import { Contact } from '../sections/Contact'
 import { OffClock, SideBuilds, Stack } from '../sections/More'
@@ -28,6 +29,7 @@ export default function Home() {
     <main>
       <Hero />
       <About />
+      <Benefits />
       <TickerBand />
       <Work />
       <SideBuilds />
